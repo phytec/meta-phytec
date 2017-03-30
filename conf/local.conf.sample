@@ -28,8 +28,10 @@ DEPLOY_DIR = "${TOPDIR}/deploy"
 
 # Select configuration UI for linux and barebox recipe. The openembedded
 # default is 'menuconfig', 'nconfig' has more features.
+# busybox only supports menuconfig
 #KCONFIG_CONFIG_COMMAND = "menuconfig"
 KCONFIG_CONFIG_COMMAND = "nconfig"
+KCONFIG_CONFIG_COMMAND_pn-busybox = "menuconfig"
 
 # The default package class of the distro yogurt is 'package_ipk'. The first
 # value is used as the package manager to build the image and sdk. To build
