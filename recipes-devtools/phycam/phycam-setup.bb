@@ -33,6 +33,22 @@ SRC_URI:append:j721s2 = " \
     file://setup-pipeline-csi.sh \
 "
 
+SRC_URI:append:am62xx = " \
+    file://setup-pipeline-csi.sh \
+"
+
+SRC_URI:append:am62axx = " \
+    file://setup-pipeline-csi.sh \
+"
+
+SRC_URI:append:am62pxx = " \
+    file://setup-pipeline-csi.sh \
+"
+
+SRC_URI:append:j722s = " \
+    file://setup-pipeline-csi.sh \
+"
+
 SRC_URI:append:mx93-generic-bsp = " \
     file://setup-pipeline-csi1.sh \
 "
