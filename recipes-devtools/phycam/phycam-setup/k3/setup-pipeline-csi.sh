@@ -1,7 +1,7 @@
 #!/bin/sh
 
 display_help() {
-	echo "Usage: ${0} [-f <format>] [-s <frame size>] [-o <offset>] [-c <sensor size>] [-p <phycam-l port>] [-v]"
+	echo "Usage: ${0} [-i <csi interface>] [-f <format>] [-s <frame size>] [-o <offset>] [-c <sensor size>] [-p <phycam-l port>] [-v]"
 }
 
 read_port() {
