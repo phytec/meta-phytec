@@ -135,9 +135,11 @@ if [ -z $RES ] ; then RES="$SENSOR_RES" ; fi
 if [ -z $FRES ] ; then FRES="$SENSOR_RES" ; fi
 if [ -z $OFFSET ] ; then OFFSET="$OFFSET_SENSOR" ; fi
 
+# The mainline kernel has no CSI2RX subdevice. Only phyCAM-L requires it.
+CSI_ENT=
 if [ -L /dev/phycam-csi2rx-csi${CSI} ]; then
 	CSI_ENT="$(cat /sys/class/video4linux/$(readlink /dev/phycam-csi2rx-csi${CSI})/name)"
-else
+elif [ -n "${DESER_ENT}" ]; then
 	echo "CSI device not found" ; exit 1
 fi
 if [ -L /dev/phycam-mipi-csi${CSI} ]; then
@@ -237,8 +239,10 @@ else
 	echo "   ${MC_CSI} -V \"'${MIPI_ENT}':0[fmt:${FMT}/${RES} field:none]\""
 	${MC_CSI} -V "'${MIPI_ENT}':0[fmt:${FMT}/${RES} field:none]" ${VERBOSE}
 	echo ""
-	echo "  CSI Interface:"
-	echo "   ${MC_CSI} -V \"'${CSI_ENT}':0[fmt:${FMT}/${RES} field:none]\""
-	${MC_CSI} -V "'${CSI_ENT}':0[fmt:${FMT}/${RES} field:none]" ${VERBOSE}
+	if [ -n "${CSI_ENT}" ]; then
+		echo "  CSI Interface:"
+		echo "   ${MC_CSI} -V \"'${CSI_ENT}':0[fmt:${FMT}/${RES} field:none]\""
+		${MC_CSI} -V "'${CSI_ENT}':0[fmt:${FMT}/${RES} field:none]" ${VERBOSE}
+	fi
 fi
 echo ""
