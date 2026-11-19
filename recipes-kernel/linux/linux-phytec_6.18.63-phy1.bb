@@ -15,6 +15,9 @@ SRC_URI = " \
 	${@bb.utils.contains('DISTRO_FEATURES', 'preempt-rt', 'file://preempt-rt.scc', '', d)} \
 "
 
+BRANCH = "v6.18.y-phy"
+BRANCH:phynext = "v6.18.y-phynext"
+
 KMETA = "kernel-meta"
 
 KERNEL_FEATURES = " \
@@ -30,9 +33,9 @@ KCONFIG_MODE = "alldefconfig"
 
 # NOTE: PV must be in the format "x.y.z-.*". It cannot begin with a 'v'.
 # NOTE: Keep version in filename in sync with commit id!
-SRCREV = "1cd74adbbe96191a72846dc84fa2362a63b7c346"
+SRCREV = "0411f68119799b15aaf015c90923696f45066a4d"
 SRCREV_machine = "${SRCREV}"
-SRCREV_meta ?= "4dafe0e420087b6381728e68eeeff6d9af0a32e7"
+SRCREV_meta ?= "8168a65304279677481a02a013a3253ff1781969"
 
 # Special configuration for remoteproc/rpmsg IPC modules
 module_conf_rpmsg_client_sample = "blacklist rpmsg_client_sample"
