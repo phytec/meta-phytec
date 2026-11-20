@@ -12,9 +12,9 @@ PROVIDES = "virtual/imx-oei"
 SRC_URI = "${IMX_OEI_SRC};branch=${BRANCH}"
 IMX_OEI_SRC ?= "git://github.com/phytec/imx-oei-phytec.git;protocol=https"
 BRANCH = "master-phy"
-BRANCH:use-nxp-bsp = "6.18.20-2.0.0-phy"
+BRANCH:use-nxp-bsp = "6.18.37-2.1.0-phy"
 SRCREV = "${AUTOREV}"
-SRCREV:use-nxp-bsp = "34b00fb7ba2a01a5ea516df3f5163d20a7f2ddef"
+SRCREV:use-nxp-bsp = "ec4f733d658d3f85b171e8731aef46fc19107732"
 
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
