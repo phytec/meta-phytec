@@ -14,5 +14,3 @@ PREFERRED_PROVIDER_virtual/libglx ?= "${@oe.utils.conditional("PREFERRED_PROVIDE
 PREFERRED_PROVIDER_virtual/libgl ?= "${@oe.utils.conditional("PREFERRED_PROVIDER_virtual/gpudriver", "ti-img-rogue-driver", "mesa-pvr", "mesa", d)}"
 
 MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS += "${@oe.utils.conditional("PREFERRED_PROVIDER_virtual/gpudriver", "ti-img-rogue-driver", "", "linux-firmware-powervr", d)}"
-PACKAGECONFIG:append:pn-mesa = " ${@oe.utils.conditional("PREFERRED_PROVIDER_virtual/gpudriver", "ti-img-rogue-driver", "", "gallium-llvm zink", d)}"
-DEPENDS:append:pn-mesa = " ${@oe.utils.conditional("PREFERRED_PROVIDER_virtual/gpudriver", "ti-img-rogue-driver", "", "virtual/libopencl1", d)}"

@@ -6,4 +6,8 @@ PACKAGE_ARCH:mx6-generic-bsp = "${MACHINE_SOCARCH}"
 # gpu needs to be covered by MACHINE_SOCARCH
 PACKAGECONFIG:append:imxgpu3d = " gallium etnaviv vc4"
 
-PACKAGECONFIG:append:am62xx = " imagination"
+# Upstream Imagination / Mesa / Zink stack on am62xx. This recipe is only
+# built when the TI stack is deselected, otherwise mesa-pvr provides
+# virtual/mesa (see conf/machine/include/mesa-pvr.inc).
+PACKAGECONFIG:append:am62xx = " imagination gallium-llvm zink"
+DEPENDS:append:am62xx = " virtual/libopencl1"
