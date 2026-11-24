@@ -9,6 +9,9 @@ SRCREV = "4b2b7d556fef97b90d46b7a96dd1d457dc9bdb83"
 SRCREV_machine = "${SRCREV}"
 SRCREV_meta ?= "5cefbe3e2770576771fe59b611d3b5fcf5860a1f"
 
+BRANCH = "v6.6.y-2.2.2-phy"
+BRANCH:phynext = "v6.6.y-2.2.2-phynext"
+
 FILESEXTRAPATHS:prepend := "${THISDIR}/linux-phytec-6.6:"
 GIT_URL = "git://github.com/phytec/linux-phytec-imx.git;name=machine;protocol=https"
 GIT_URL:phynext = "git://git@git.phytec.de/linux-phytec-imx-dev.git;protocol=ssh"
@@ -27,6 +30,8 @@ PR = "${INC_PR}.0"
 KMETA = "kernel-meta"
 ARCH:aarch64 = "arm64"
 
+KERNEL_VERSION_SANITY_SKIP:phynext = "1"
+
 KERNEL_EXTRA_FEATURES = "cfg/systemd.scc mtd-partitioned-master.scc"
 KERNEL_FEATURES = "${KERNEL_EXTRA_FEATURES}"
 KERNEL_FEATURES:append = " ${@bb.utils.contains("DISTRO_FEATURES", "virtualization", " cfg/lxc.scc oci.scc", "", d)}"
@@ -43,4 +48,8 @@ KCONFIG_MODE = "alldefconfig"
 
 COMPATIBLE_MACHINE  = "^("
 COMPATIBLE_MACHINE .= "phyboard-pollux-imx8mp-3"
+COMPATIBLE_MACHINE .= "|phyboard-nash-imx93-1"
+COMPATIBLE_MACHINE .= "|phyboard-segin-imx91-1"
+COMPATIBLE_MACHINE .= "|phyboard-segin-imx93-2"
+COMPATIBLE_MACHINE .= "|imx8mp-libra-fpsc-1"
 COMPATIBLE_MACHINE .= ")$"
