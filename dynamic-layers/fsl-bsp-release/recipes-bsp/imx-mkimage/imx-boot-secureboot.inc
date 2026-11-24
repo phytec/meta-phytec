@@ -43,6 +43,7 @@ python sign_imx91_imx93() {
         ahab_sign(image_path, signed_image_path, offset_ch, offset_sb, d)
 }
 do_sign[cleandirs] = "${BUILD_SIGN_DIR}"
+do_sign[depends] = "phytec-dev-ca-native:do_install"
 addtask sign after do_compile before do_deploy do_install
 
 do_install:append:secureboot() {
