@@ -10,3 +10,5 @@ DEFAULT_PREFERENCE = "${@bb.utils.contains('STM32MP_SOURCE_SELECTION', 'phytec-d
 
 SRC_URI:class-devupstream = "git://github.com/phytec/optee_os-phytec-stm32mp.git;protocol=https;branch=${OPTEE_VERSION}-phy"
 SRCREV:class-devupstream = "${AUTOREV}"
+
+PROVIDES += "optee-os-tadevkit"
