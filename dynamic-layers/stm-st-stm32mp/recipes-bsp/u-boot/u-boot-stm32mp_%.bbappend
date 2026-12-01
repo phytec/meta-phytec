@@ -1,9 +1,9 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SRC_URI = "git://git.phytec.de/u-boot-stm32mp;protocol=git;branch=${U_BOOT_VERSION}-phy"
-SRCREV = "114d8d244c92df9d2536eecfcbe7384cf159fa30"
+SRCREV = "e698c51813886ceb0a25af2c0c807d7081b9e94f"
 
-U_BOOT_RELEASE = "r3.1-phy3"
+U_BOOT_RELEASE = "r1-phy1"
 
 SRC_URI += " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'fw-update', 'file://0001-configs-phytec-stm32mp-update-env-offset-for-firmwar.patch', '', d)} \
