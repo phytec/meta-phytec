@@ -182,10 +182,9 @@ UBOOT_DTBO_LOADADDRESS:stm32mp2common = "0x95B00000"
 # Generate extlinux config file
 UBOOT_EXTLINUX ?= "${@bb.utils.contains('MACHINE_FEATURES', 'efi', '0', '1', d)}"
 UBOOT_EXTLINUX_ROOT ?= "root=PARTLABEL=root"
-UBOOT_EXTLINUX_KERNEL_IMAGE ?= "/${KERNEL_IMAGETYPE}"
 
 KERNEL_DT = "${@os.path.basename(d.getVar('KERNEL_DEVICETREE').split()[0])}"
-UBOOT_EXTLINUX_KERNEL_IMAGE:append = "${@bb.utils.contains('KERNEL_IMAGETYPE', 'fitImage', '#conf-${KERNEL_DT}', '', d)}"
+UBOOT_EXTLINUX_KERNEL_IMAGE = "${@bb.utils.contains('MACHINE_FEATURES', 'fit', '/fitImage#conf-${KERNEL_DT}', '/${KERNEL_IMAGETYPE}', d)}"
 
 # Remove FDTDIR  by default
 UBOOT_EXTLINUX_FDTDIR = ""
