@@ -1,7 +1,7 @@
 SRC_URI = "git://github.com/phytec/optee_os-phytec-stm32mp.git;protocol=https;branch=${OPTEE_VERSION}-phy"
-SRCREV = "4296aea6ea690b57dd47f8252a9bd4a236f78b8b"
+SRCREV = "57a1e6a8fb36c17f4e593241cff01cef5ed899e2"
 
-OPTEE_RELEASE = "r3.1-phy2"
+OPTEE_RELEASE = "r1-phy1"
 
 # ----------------------------------------------------------------------
 # Configure devupstream class usage to get the HEAD of PHYTEC git branch
