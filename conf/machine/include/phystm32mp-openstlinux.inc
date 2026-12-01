@@ -64,6 +64,9 @@ BLUETOOTH_LIST:stm32mp2-phyflex-libra-rdk = "linux-firmware-addons-bcm43xx"
 # =========================================================================
 # Flashlayout configuration
 # =========================================================================
+ST_USERFS = "0"
+ST_VENDORFS = "0"
+
 ENABLE_FLASHLAYOUT_CONFIG_FWUP = "${@bb.utils.contains('MACHINE_FEATURES', 'fw-update', '1', '0', d)}"
 
 # For STM32MP2, redefine SSLB1_SIZE to 4096  in every case (2048K not sufficient)
