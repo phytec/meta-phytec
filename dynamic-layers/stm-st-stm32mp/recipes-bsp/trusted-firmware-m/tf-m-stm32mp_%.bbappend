@@ -1,7 +1,7 @@
 SRC_URI = "git://github.com/phytec/tf-m-stm32mp;protocol=https;branch=v${TF_M_VERSION}-phy"
-SRCREV = "08f189542d4420cf70ccf857fca8e06feefddea1"
+SRCREV = "b793e7e99d58bbd5264207c8139b4118953ecf95"
 
-TF_M_RELEASE = "r2.1-phy2"
+TF_M_RELEASE = "r1"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI += " \
