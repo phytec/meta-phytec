@@ -118,56 +118,6 @@ STM32MP_VENDORFS_LABEL:update = "vendorafs"
 PARTITIONS_IMAGES_UPDATABLE ?= ""
 PARTITIONS_IMAGES_UPDATABLE:update = "bootfs vendorfs rootfs"
 
-# Redefine 'partImage2partConfig' function defined in 'flashlayout-stm32mp.bbclass'
-# to add A/B partionning in flashlayout when using RAUC distro feature
-def partImage2partConfig(d, config, fstype=None):
-    """
-    Convert PARTTIONS_IMAGES['config'] setting format to format expected to feed
-    PARTITIONS_CONFIG[xxx].
-    Manage <image_name> update respect to 'fstype' provided and apply the rootfs
-    namming or standard partition image one.
-    If the partition image is updatable, i.e 'config' is part of PARTITIONS_IMAGES_UPDATABLE
-    add a secondary partition (B) to duplicate the primary partition (A),
-    but without binary (empty partition).
-        FROM: <image_name>,<partition_label>,<mountpoint>,<size>,<type>[,<copy>,<limit fs>]
-        TO  : <binary_name>,<partition_label>,<size>,<type>,<copy>
-    """
-    items = d.getVarFlag('PARTITIONS_IMAGES', config).split(',') or ""
-    if len(items) > 7:
-        bb.fatal('[partImage2partConfig] Wrong settings for PARTTIONS_IMAGES[%s] : %s' % (config, items))
-    overrides = d.getVar('OVERRIDES')
-    bin_suffix = '-${MACHINE}'
-    machine =  d.getVar('MACHINE')
-    addons_partition = ""
-    if (d.getVar('ENABLE_PARTITIONS_IMAGE') or "0") != "0":
-        addons_partition = "splitted-"
-    if machine in items[0].replace('-','.').split('.'):
-        # items[0] = full name of image with or without fstype
-        bin_name=items[0]
-        image_fstype=items[0].rsplit(".", 1)
-        if len(items[0].rsplit(".", 1)) >= 2:
-            if items[1] in items[0].rsplit(".", 1)[1]:
-                # no fstype specified on image
-                if fstype:
-                    bin_name = items[0] + '.' + fstype
-    else:
-        if fstype:
-            bin_name = items[0] + bin_suffix + '.' + addons_partition + items[1] + '.' + fstype
-        else:
-            bin_name = items[0] + bin_suffix + '.' + addons_partition + items[1]
-    if len(items) == 6:
-        copy = items[5]
-    else:
-        copy = '1'
-    # Set string for PARTITIONS_CONFIG item: <binary_name>,<partlabel>,<size>,<type>,<copy>
-    part_format = bin_name + ',' + items[1] + ',' + items[3] + ',' + items[4] + ',' + copy
-
-    if config in d.getVar('PARTITIONS_IMAGES_UPDATABLE'):
-        part_b_label = items[1].replace('afs', 'bfs')
-        part_format = part_format + ' ' + ',' + part_b_label + ',' + items[3] + ',' + items[4]
-
-    return part_format
-
 # =========================================================================
 # Kernel
 # =========================================================================
