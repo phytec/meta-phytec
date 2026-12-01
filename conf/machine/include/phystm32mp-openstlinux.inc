@@ -9,13 +9,13 @@ EULA_FILE_ST_MD5SUM:stm32mpcommon = "8b505090fb679839cefbcc784afe8ce9"
 # =========================================================================
 # PREFERRED_PROVIDER
 # =========================================================================
-PREFERRED_PROVIDER_virtual/kernel:openstlinuxcommon= "linux-stm32mp"
-PREFERRED_PROVIDER_virtual/bootloader:openstlinuxcommon = "u-boot-stm32mp"
-PREFERRED_PROVIDER_u-boot:openstlinuxcommon ??= "u-boot-stm32mp"
-PREFERRED_PROVIDER_virtual/trusted-firmware-a:openstlinuxcommon = "tf-a-stm32mp"
-PREFERRED_PROVIDER_virtual/trusted-firmware-m:openstlinuxcommon ??= "tf-m-stm32mp"
+PREFERRED_PROVIDER_virtual/kernel:stm32mpcommon = "linux-stm32mp"
+PREFERRED_PROVIDER_virtual/bootloader:stm32mpcommon = "u-boot-stm32mp"
+PREFERRED_PROVIDER_u-boot:stm32mpcommon ??= "u-boot-stm32mp"
+PREFERRED_PROVIDER_virtual/trusted-firmware-a:stm32mpcommon = "tf-a-stm32mp"
+PREFERRED_PROVIDER_virtual/trusted-firmware-m:stm32mpcommon ??= "tf-m-stm32mp"
 PREFERRED_PROVIDER_virtual-optee-os = "optee-os-stm32mp"
-VIRTUAL-RUNTIME_optee-os:openstlinuxcommon = "optee-os-stm32mp"
+VIRTUAL-RUNTIME_optee-os:stm32mpcommon = "optee-os-stm32mp"
 
 # =========================================================================
 # boot device
@@ -42,7 +42,7 @@ EXTERNAL_DEVICETREE_EMMC_NAND += "${@bb.utils.contains('BOOTDEVICE_LABELS', 'nan
 
 # Add list of default OpenSTLinux machine features to remove
 MACHINE_FEATURES_REMOVE_LIST ?= ""
-MACHINE_FEATURES:remove:openstlinuxcommon = "${MACHINE_FEATURES_REMOVE_LIST}"
+MACHINE_FEATURES:remove:stm32mpcommon = "${MACHINE_FEATURES_REMOVE_LIST}"
 
 # Remove firmware secure update feature by default
 # Keep the feature only for RAUC
@@ -169,14 +169,14 @@ def partImage2partConfig(d, config, fstype=None):
 # Kernel
 # =========================================================================
 # List of additional device tree to install
-KERNEL_DEVICETREE:append:openstlinuxcommon = " ${@' '.join('%s.dtb' % d for d in '${CUBE_M4_EXAMPLES_DT}'.split())}"
-KERNEL_DEVICETREE:append:openstlinuxcommon = " ${@' '.join('%s.dtb' % d for d in '${LINUX_A7_EXAMPLES_DT}'.split())}"
+KERNEL_DEVICETREE:append:stm32mpcommon = " ${@' '.join('%s.dtb' % d for d in '${CUBE_M4_EXAMPLES_DT}'.split())}"
+KERNEL_DEVICETREE:append:stm32mpcommon = " ${@' '.join('%s.dtb' % d for d in '${LINUX_A7_EXAMPLES_DT}'.split())}"
 
 # =========================================================================
 # U-boot
 # =========================================================================
 # With OpenSTlinux, UBOOT_DEVICETREE must be empty as it is internal for var expansion
-UBOOT_DEVICETREE:openstlinuxcommon ?= ""
+UBOOT_DEVICETREE:stm32mpcommon ?= ""
 
 # Define u-boot defconfig for specific ST programmer binaries
 # Use same defconfig as the default ones
@@ -203,7 +203,7 @@ UBOOT_EXTLINUX_TARGETS:remove = "${@bb.utils.contains('MULTIPLE_MMC_TARGET', '1'
 # Create multiple extlinux LABEL for each boot target
 UBOOT_EXTLINUX_LABELS = "${UBOOT_EXTLINUX_TARGETS}"
 
-UBOOT_EXTLINUX_DEFAULT_LABEL:openstlinuxcommon = "mmc"
+UBOOT_EXTLINUX_DEFAULT_LABEL:stm32mpcommon = "mmc"
 UBOOT_EXTLINUX_MENU_DESCRIPTION:target-sdcard = "mmc"
 UBOOT_EXTLINUX_MENU_DESCRIPTION:target-emmc = "mmc"
 UBOOT_EXTLINUX_MENU_DESCRIPTION:target-nand = "nand"
@@ -230,7 +230,7 @@ UBOOT_EXTLINUX_FDT:rootfs-m4-examples = "${@ '${CUBE_M4_EXAMPLES_DT}.dtb'[2:]}"
 # trusted-firmware-a
 # =========================================================================
 # With OpenSTlinux, TF_A_DEVICETREE must be empty as it is internal to TF_A_CONFIG var expansion
-TF_A_DEVICETREE:openstlinuxcommon ?= ""
+TF_A_DEVICETREE:stm32mpcommon ?= ""
 
 # Enable FIP and TF-A config for NOR-EMMC boot
 FIP_CONFIG += "${@bb.utils.contains('BOOTSCHEME_LABELS', 'optee', bb.utils.contains('BOOTDEVICE_LABELS', 'nor-emmc', 'optee-nor', '', d), '', d)}"
@@ -243,8 +243,8 @@ TF_A_CONFIG += "${@bb.utils.contains('BOOTSCHEME_LABELS', 'optee', bb.utils.cont
 # =========================================================================
 # WIC for sdcard raw image
 # =========================================================================
-WIC_CREATE_EXTRA_ARGS:openstlinuxcommon = "--no-fstab-update"
-WKS_FILE_DEPENDS:openstlinuxcommon ?= " \
+WIC_CREATE_EXTRA_ARGS:stm32mpcommon = "--no-fstab-update"
+WKS_FILE_DEPENDS:stm32mpcommon ?= " \
     virtual/bootloader \
     virtual/trusted-firmware-a \
     ${@bb.utils.contains('BOOTSCHEME_LABELS', 'optee', 'virtual-optee-os', '', d)} \
@@ -254,6 +254,6 @@ WKS_FILE_DEPENDS:openstlinuxcommon ?= " \
 # This default value (BOOTSCHEME) can be used for example for the WIC file generation or rauc bundle build.
 BOOTSCHEME = "${@bb.utils.contains('BOOTSCHEME_LABELS', 'optee', 'optee', 'trusted', d)}"
 
-WKS_FILES:openstlinuxcommon ?= "stm32mp-sdimage-ostl.wks.in"
-WKS_FILES:openstlinuxcommon:update ?= "stm32mp-emmcimage-rauc.wks.in"
-WKS_FILES:openstlinuxcommon:stm32mp2m33td ?= "stm32mp2-m33td-sdimage-ostl.wks.in"
+WKS_FILES:stm32mpcommon ?= "stm32mp-sdimage-ostl.wks.in"
+WKS_FILES:stm32mpcommon:update ?= "stm32mp-emmcimage-rauc.wks.in"
+WKS_FILES:stm32mpcommon:stm32mp2m33td ?= "stm32mp2-m33td-sdimage-ostl.wks.in"
