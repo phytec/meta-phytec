@@ -16,6 +16,7 @@ PREFERRED_PROVIDER_virtual/trusted-firmware-a:stm32mpcommon = "tf-a-stm32mp"
 PREFERRED_PROVIDER_virtual/trusted-firmware-m:stm32mpcommon ??= "tf-m-stm32mp"
 PREFERRED_PROVIDER_virtual-optee-os = "optee-os-stm32mp"
 VIRTUAL-RUNTIME_optee-os:stm32mpcommon = "optee-os-stm32mp"
+PREFERRED_PROVIDER_optee-os-tadevkit:stm32mpcommon = "optee-os-stm32mp"
 
 # =========================================================================
 # boot device

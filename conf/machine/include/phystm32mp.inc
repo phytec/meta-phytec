@@ -216,16 +216,13 @@ TF_A_DEVICETREE = "${BOOTLOADER_DT}"
 # Map OPTEE configuration to optee device tree to use
 OPTEE_CONF = "${BOOTLOADER_DT}"
 
-#EXTRA_IMAGEDEPENDS += "virtual-optee-os"
-
-# need to have a version of optee-client and optee-test aligned with optee-os
-#PREFERRED_PROVIDER_optee-client = "optee-client"
-PREFERRED_PROVIDER_optee-test = "optee-test"
-
 ST_OPTEE_NO_SHAREDMEMORY = "1"
 
-OPTEEMACHINE = "stm32mp1"
-OPTEEOUTPUTMACHINE = "stm32mp1"
+OPTEEMACHINE:stm32mp1common = "stm32mp1"
+OPTEEOUTPUTMACHINE:stm32mp1common = "stm32mp1"
+
+OPTEEMACHINE:stm32mp2common = "stm32mp2"
+OPTEEOUTPUTMACHINE:stm32mp2common = "stm32mp2"
 
 # =========================================================================
 # Enable deploy of bootloader elf files
