@@ -12,14 +12,14 @@
 #
 
 # FSBL partitions (TF-A BL2)
-part fsbl1 --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fsbl1 --sourceparams="file=${DEPLOY_DIR_IMAGE}/arm-trusted-firmware/tf-a-${BOOTLOADER_DT}-sdcard.stm32" --ondisk mmcblk --part-type 0x8301 --fixed-size 256K --align 17
-part fsbl2 --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fsbl2 --sourceparams="file=${DEPLOY_DIR_IMAGE}/arm-trusted-firmware/tf-a-${BOOTLOADER_DT}-sdcard.stm32" --ondisk mmcblk --part-type 0x8301 --fixed-size 256K
+part fsbl1 --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fsbl1 --sourceparams="file=${DEPLOY_DIR_IMAGE}/arm-trusted-firmware/tf-a-${BOOTLOADER_DT}-sdcard.stm32" --ondisk mmcblk --part-type 8DA63339-0007-60C0-C436-083AC8230908 --fixed-size 256K --align 17
+part fsbl2 --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fsbl2 --sourceparams="file=${DEPLOY_DIR_IMAGE}/arm-trusted-firmware/tf-a-${BOOTLOADER_DT}-sdcard.stm32" --ondisk mmcblk --part-type 8DA63339-0007-60C0-C436-083AC8230908 --fixed-size 256K
 
 # FIP partition
-part fip --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fip --sourceparams="file=${DEPLOY_DIR_IMAGE}/fip/fip-${BOOTLOADER_DT}-optee.bin" --ondisk mmcblk --part-type 0x8301 --fixed-size 4096K
+part fip --source rawcopy --fstype=ext4 --fsoptions "noauto" --part-name=fip --sourceparams="file=${DEPLOY_DIR_IMAGE}/fip/fip-${BOOTLOADER_DT}-optee.bin" --ondisk mmcblk --part-type 19D5DF83-11B0-457b-BE2C-7559C13142A5 --fixed-size 4096K
 
 # u-boot env partition
-part u-boot-env --source empty --part-name=uboot-env --ondisk mmcblk --part-type 0x8301 --fixed-size 512K
+part u-boot-env --source empty --part-name=uboot-env --ondisk mmcblk --part-type 3DE21764-95DB-54BD-A5C3-4ABE786F38A8 --fixed-size 512K
 
 # boot partition
 part /boot --source bootimg_partition --ondisk mmcblk --fstype=ext4 --label boot --use-uuid --active --align 4096 --size ${WKS_BOOTIMAGESIZE}
