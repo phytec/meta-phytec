@@ -1,9 +1,9 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 
 SRC_URI = "git://git.phytec.de/linux-stm32mp;protocol=git;branch=v${LINUX_VERSION}-phy"
-SRCREV = "9a57fe7020f6372fda602652cfc1436d8024ee05"
+SRCREV = "472b7433a628dfb54ae9594d55d23eae8b5e7b55"
 
-LINUX_RELEASE = "r3.1-phy3"
+LINUX_RELEASE = "r1-phy1"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 
@@ -31,11 +31,13 @@ KERNEL_CONFIG_FRAGMENTS:append:stm32mp2common = " ${@bb.utils.contains('MACHINE_
 KERNEL_CONFIG_FRAGMENTS:append:stm32mp2common = " ${UNPACKDIR}/fragments/${LINUX_VERSION}/fragment-24-sensor-tmp.config"
 
 # Configs fragments from meta-st-stm32mp
-SRC_URI += "file://${LINUX_VERSION}/fragment-03-systemd.config;subdir=fragments"
-SRC_URI += "file://${LINUX_VERSION}/fragment-04-modules.config;subdir=fragments"
-SRC_URI += "file://${LINUX_VERSION}/optional-fragment-05-signature.config;subdir=fragments"
-SRC_URI += "file://${LINUX_VERSION}/optional-fragment-06-nosmp.config;subdir=fragments/features"
-SRC_URI += "file://${LINUX_VERSION}/optional-fragment-07-efi.config;subdir=fragments/features"
+SRC_URI += "file://fragments/fragment-03-systemd.config"
+SRC_URI += "file://fragments/fragment-04-modules.config"
+SRC_URI += "file://features/optional-fragment-05-signature.config"
+SRC_URI += "file://features/optional-fragment-06-nosmp.config"
+SRC_URI += "file://features/optional-fragment-07-efi.config"
+SRC_URI += "file://features/optional-fragment-07-efi-stm32mp1.config"
+SRC_URI += "file://features/optional-fragment-08-disable-etnaviv.config"
 # Configs fragments from meta-phytec
 SRC_URI += "file://${LINUX_VERSION}/fragment-06-rtc.config;subdir=fragments"
 SRC_URI += "file://${LINUX_VERSION}/fragment-07-eeprom.config;subdir=fragments"
@@ -67,11 +69,14 @@ SRCREV:class-devupstream = "${AUTOREV}"
 
 # Don't forget to add/del for devupstream
 # Configs fragments from meta-st-stm32mp
-SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-03-systemd.config;subdir=fragments"
-SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-04-modules.config;subdir=fragments"
-SRC_URI:class-devupstream += "file://${LINUX_VERSION}/optional-fragment-05-signature.config;subdir=fragments"
-SRC_URI:class-devupstream += "file://${LINUX_VERSION}/optional-fragment-06-nosmp.config;subdir=fragments/features"
-SRC_URI:class-devupstream += "file://${LINUX_VERSION}/optional-fragment-07-efi.config;subdir=fragments/features"
+# Don't forget to add/del for devupstream
+SRC_URI:class-devupstream += "file://fragments/fragment-03-systemd.config"
+SRC_URI:class-devupstream += "file://fragments/fragment-04-modules.config"
+SRC_URI:class-devupstream += "file://features/optional-fragment-05-signature.config"
+SRC_URI:class-devupstream += "file://features/optional-fragment-06-nosmp.config"
+SRC_URI:class-devupstream += "file://features/optional-fragment-07-efi.config"
+SRC_URI:class-devupstream += "file://features/optional-fragment-08-disable-etnaviv.config"
+
 # Configs fragments from meta-phytec
 SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-06-rtc.config;subdir=fragments"
 SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-07-eeprom.config;subdir=fragments"
@@ -92,6 +97,15 @@ SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-21-gpio-expander.
 SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-22-spi-adc.config;subdir=fragments"
 SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-23-tpm.config;subdir=fragments"
 SRC_URI:class-devupstream += "file://${LINUX_VERSION}/fragment-24-sensor-tmp.config;subdir=fragments"
+
+# add modules dependency
+SRC_URI:append:arm = " file://stm32mp1-snd.conf;subdir=modprobe.d/"
+SRC_URI:append:aarch32 = " file://stm32mp2_ucsi.conf;subdir=modprobe.d/"
+SRC_URI:append:aarch64 = " file://stm32mp2_ucsi.conf;subdir=modprobe.d/"
+SRC_URI:append:aarch32 = " file://stm32mp2_uio.conf;subdir=modprobe.d/"
+SRC_URI:append:aarch64 = " file://stm32mp2_uio.conf;subdir=modprobe.d/"
+SRC_URI:append:arm = " file://stm32mp_uvcvideo.conf;subdir=modprobe.d/"
+SRC_URI:append:aarch64 = " file://stm32mp_uvcvideo.conf;subdir=modprobe.d/"
 
 # ------------------------------------------------------------------------
 # Build dtb with symbols to allow bootloader to apply device tree overlays
