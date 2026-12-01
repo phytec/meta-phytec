@@ -1,14 +1,14 @@
 # short-description: Create SD card image with a boot partition
-# long-description: Creates a partitioned SD card image for STM32MP1 OpenSTLinux BSP
+# long-description: Creates a partitioned SD card image for STM32MP2 M33-TD flavor BSP
 #
-#  - -------- ----- ------------ -------- ---------- -------- --------
-# | | TFA(2) | FIP | U-BOOT ENV | bootfs | vendorfs | rootfs | userfs |
-#  - -------- ----- ------------ -------- ---------- -------- --------
+#  - -------- ----- ------------ -------- --------
+# | | TFA(2) | FIP | U-BOOT ENV | bootfs | rootfs |
+#  - -------- ----- ------------ -------- --------
 # ^ ^
 # | |
 # 0 17kB
 #
-# Partition sizes are defined throught the machine settings (or can be changed manually on this file).
+# Partition sizes are defined through the machine settings (or can be changed manually on this file).
 #
 # Warning: the first stage of boot (here fsbl1, fsbl2, fip) MUST be on GPT partition to be detected.
 #
@@ -37,11 +37,7 @@ part u-boot-env --source empty --part-name=u-boot-env --ondisk mmcblk --part-typ
 
 # Bootfs
 part /boot --source rootfs --rootfs-dir=${IMAGE_ROOTFS}/boot --ondisk mmcblk --fstype=ext4 --part-name bootfs --active --fixed-size ${STM32MP_BOOTFS_SIZE}K
-# Vendorfs
-part /vendor --source rootfs --rootfs-dir=${IMAGE_ROOTFS}/vendor --ondisk mmcblk --fstype=ext4 --part-name vendorfs --fixed-size ${STM32MP_VENDORFS_SIZE}K
 # Rootfs
 part / --source rootfs --ondisk mmcblk --fstype=ext4 --part-name rootfs --extra-space 1024M --uuid ${DEVICE_PARTUUID_ROOTFS:SDCARD}
-# Userfs
-part /usr/local --source rootfs --rootfs-dir=${IMAGE_ROOTFS}/usr/local --ondisk mmcblk --fstype=ext4 --part-name userfs --fixed-size ${STM32MP_USERFS_SIZE}K
 
 bootloader --ptable gpt
