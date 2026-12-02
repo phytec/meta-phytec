@@ -12,7 +12,7 @@ IMAGE_BOOT_FILES:mx8m-nxp-bsp = "${@bb.utils.contains('DISTRO_FEATURES', 'secure
     'fitImage boot.scr.uimg', \
     'fitImage overlays.txt boot.scr.uimg', d)}"
 KERNEL_CLASSES += "kernel-fit-extra-artifacts"
-IMAGE_INSTALL:append = " linux-yocto-fitimage"
+KERNEL_DEPLOY_DEPEND = "linux-yocto-fitimage:do_deploy"
 
 # fdt_addr_r
 UBOOT_DTB_LOADADDRESS ?= "0x40480000"
