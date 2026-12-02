@@ -1,5 +1,10 @@
 # optee-os overrides for PHYTEC NXP SoMs
 
+FILESEXTRAPATHS:prepend := "${THISDIR}/optee-os:"
+SRC_URI += " \
+    file://0001-core-imx-mx8mm_phyboard_polis-register-all-DDR-varia.patch \
+"
+
 OPTEE_PKCS11_TA_HEAP_SIZE ??= "32768"
 
 EXTRA_OEMAKE:append:mx8m-generic-bsp = ' \
