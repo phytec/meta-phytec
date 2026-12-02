@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Primoz Fiser <primoz.fiser@norik.com>
+Date: Mon, 30 Nov 2026 10:06:46 +0100
+Subject: [PATCH] core: imx: mx8mm_phyboard_polis: register all DDR variants
+
+The phyCORE-i.MX8MM is available with 1, 2 and 4 GiB of DDR, but only
+the first 1 GiB, matching the smallest variant, is registered as
+non-secure DDR. On bigger variants, OP-TEE therefore rejects dynamic
+shared memory buffers above 1 GiB, e.g. when creating a TEE trusted key
+on the 2 GiB phyBOARD-Polis:
+
+  E/TC:2 0 std_entry_with_parg:234 Bad arg address 0xa6374000
+
+The non-secure DDR ranges are also used to set up the non-secure TZASC
+regions. With CFG_TZASC_REGION0_SECURE, DDR above 1 GiB is thus not
+accessible from the non-secure world at all.
+
+Register the remaining 3 GiB up to the largest variant as a second
+non-secure DDR range, as already done for mx8mm_cl_iot_gate. Keep
+CFG_DDR_SIZE at 1 GiB, so CFG_TZDRAM_START derived from it stays valid
+for all variants.
+
+Upstream-Status: Inappropriate [upstream requires CFG_DT, see: https://github.com/OP-TEE/optee_os/pull/7526]
+
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+---
+ core/arch/arm/plat-imx/conf.mk | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/core/arch/arm/plat-imx/conf.mk b/core/arch/arm/plat-imx/conf.mk
+index ecb4248eda2a..cb92123dcc0e 100644
+--- a/core/arch/arm/plat-imx/conf.mk
++++ b/core/arch/arm/plat-imx/conf.mk
+@@ -427,6 +427,8 @@ endif
+ ifneq (,$(filter $(PLATFORM_FLAVOR),mx8mm_phyboard_polis))
+ CFG_DDR_SIZE ?= 0x40000000
+ CFG_UART_BASE ?= UART3_BASE
++CFG_NSEC_DDR_1_BASE ?= 0x80000000UL
++CFG_NSEC_DDR_1_SIZE ?= 0xC0000000UL
+ $(call force,CFG_CORE_LARGE_PHYS_ADDR,y)
+ $(call force,CFG_CORE_ARM64_PA_BITS,36)
+ endif
