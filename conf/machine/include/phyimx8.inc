@@ -66,5 +66,3 @@ IMAGE_FSTYPES = " \
 
 MACHINE_FEATURES:append:use-nxp-bsp = " caam optee"
 MACHINE_FEATURES:remove:mx8x-nxp-bsp = " optee"
-
-QEMUVERSION = "8.2%"
