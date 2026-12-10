@@ -2,7 +2,7 @@ inherit kernel kernel-yocto
 inherit phygittag buildinfo kernel-deploy-oftree
 include linux-common.inc
 
-SRCREV = "e3b09c7deea14f95c5117bcf2cb4b24eefd39421"
+SRCREV = "8c53e85a10ed37b305e9fc19899369b470441e58"
 SRCREV_machine = "${SRCREV}"
 SRCREV_meta ?= "83fff3acfc84814b4da0cdb2a63d608d376c3cdd"
 
