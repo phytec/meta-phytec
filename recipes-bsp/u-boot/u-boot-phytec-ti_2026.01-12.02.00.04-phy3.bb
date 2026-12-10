@@ -16,7 +16,7 @@ SRC_URI:append:am62lxx-phyflex-libra-rdk-2 = " \
     file://0001-WORKAROUND-board-phytec-am62lx-phyflex-fpsc-g-Make-U.patch \
 "
 
-SRCREV = "12bb721babaf540fde2563117512b16fc2e90cd2"
+SRCREV = "fba9ba56c3b0ce10b1fde6aca724a1bb430b706f"
 
 COMPATIBLE_MACHINE = "^("
 COMPATIBLE_MACHINE .=  "am62lx-phyflex-libra-rdk"
