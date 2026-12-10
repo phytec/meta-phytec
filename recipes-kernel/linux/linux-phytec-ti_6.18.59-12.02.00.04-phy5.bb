@@ -36,7 +36,7 @@ KCONFIG_MODE = "alldefconfig"
 # NOTE: The <ti-sdk-version> field (e.g. 12.00.00.07) must be a tag on the
 #       meta-ti commit pinned in the manifest, which provides the matching
 #       firmware (sysfw/dm/pru). ti-sdk-version-check.bbclass warns otherwise.
-SRCREV = "36bd6f305095d54bcee7e852be0d9ea0d78b4be8"
+SRCREV = "9ee0922adefa61622b2b2e384e3eb10707c081b8"
 SRCREV_machine = "${SRCREV}"
 SRCREV_meta ?= "4dafe0e420087b6381728e68eeeff6d9af0a32e7"
 
