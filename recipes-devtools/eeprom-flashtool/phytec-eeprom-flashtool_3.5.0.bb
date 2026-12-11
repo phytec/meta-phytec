@@ -7,10 +7,10 @@ HOMEPAGE = "https://github.com/phytec/phytec-eeprom-flashtool"
 SECTION = "devel"
 
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSES/MIT.txt;md5=3912d958d00bac4a6b550f75d7c806bb"
+LIC_FILES_CHKSUM = "file://LICENSES/MIT.txt;md5=ede6d9fea2f6d2294e59ecf33247dcc1"
 
 SRC_URI = "git://github.com/phytec/${BPN}.git;protocol=https;branch=main"
-SRCREV = "365788dcce9c060bcd4d3390ffa9021cfaa7d609"
+SRCREV = "da9a6bad5c166a7b89cb0977e087beaff18639e4"
 
 S = "${WORKDIR}/git"
 
