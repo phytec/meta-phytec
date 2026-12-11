@@ -42,4 +42,5 @@ KCONFIG_MODE = "alldefconfig"
 
 COMPATIBLE_MACHINE  = "^("
 COMPATIBLE_MACHINE .= "imx95-phyflex-libra-rdk-2"
+COMPATIBLE_MACHINE .= "|imx95-phyflex-phyvip-1"
 COMPATIBLE_MACHINE .= ")$"
