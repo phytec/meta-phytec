@@ -57,6 +57,7 @@ do_deploy:append:mx91-generic-bsp() {
 
 COMPATIBLE_MACHINE = "^("
 COMPATIBLE_MACHINE .= "imx95-phyflex-libra-rdk-2"
+COMPATIBLE_MACHINE .= "|imx95-phyflex-phyvip-1"
 COMPATIBLE_MACHINE .= ")$"
 
 UBOOT_NAME:mx8-nxp-bsp = "u-boot-${MACHINE}.bin-${UBOOT_CONFIG}"
