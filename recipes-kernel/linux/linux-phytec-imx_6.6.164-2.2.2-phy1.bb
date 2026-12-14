@@ -5,7 +5,7 @@ inherit phygittag kernel-deploy-oftree
 include recipes-kernel/linux/linux-common.inc
 require linux-phytec-fitimage.inc
 
-SRCREV = "5f1a854a94dd34f91f5c468f9e51f6be54c4ce77"
+SRCREV = "ca8544d5f65c273e76fb5dd110ac7c13f9ce4afa"
 SRCREV_machine = "${SRCREV}"
 SRCREV_meta ?= "5cefbe3e2770576771fe59b611d3b5fcf5860a1f"
 
