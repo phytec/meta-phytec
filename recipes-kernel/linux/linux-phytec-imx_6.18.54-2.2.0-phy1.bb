@@ -2,7 +2,7 @@ inherit kernel kernel-yocto
 inherit phygittag buildinfo kernel-deploy-oftree
 include linux-common.inc
 
-SRCREV = "8c53e85a10ed37b305e9fc19899369b470441e58"
+SRCREV = "9aa115bb9e2cf06baeda8de2aac48fd0a03e208b"
 SRCREV_machine = "${SRCREV}"
 SRCREV_meta ?= "83fff3acfc84814b4da0cdb2a63d608d376c3cdd"
 
@@ -21,7 +21,7 @@ SRC_URI:append = " git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name
 
 KMETA = "kernel-meta"
 ARCH:aarch64 = "arm64"
-LINUX_VERSION = "6.18.37"
+LINUX_VERSION = "6.18.54"
 
 KERNEL_EXTRA_FEATURES = "cfg/systemd.scc mtd-partitioned-master.scc"
 KERNEL_FEATURES = "${KERNEL_EXTRA_FEATURES}"
