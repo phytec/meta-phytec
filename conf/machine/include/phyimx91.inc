@@ -44,7 +44,7 @@ UBOOT_DTBO_LOADADDRESS = "0x8A440000"
 UBOOT_PROVIDES_BOOT_CONTAINER:use-mainline-bsp = "1"
 
 KERNEL_CLASSES += "kernel-fit-extra-artifacts"
-IMAGE_INSTALL:append = " linux-yocto-fitimage"
+KERNEL_DEPLOY_DEPEND = "linux-yocto-fitimage:do_deploy"
 
 INITRAMFS_MAXSIZE = "262144"
 
