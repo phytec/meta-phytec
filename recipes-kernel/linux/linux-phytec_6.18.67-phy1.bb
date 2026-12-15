@@ -33,9 +33,9 @@ KCONFIG_MODE = "alldefconfig"
 
 # NOTE: PV must be in the format "x.y.z-.*". It cannot begin with a 'v'.
 # NOTE: Keep version in filename in sync with commit id!
-SRCREV = "0411f68119799b15aaf015c90923696f45066a4d"
+SRCREV = "7897e9e5e02dad7f155e5182630ca0bd1d80fdf7"
 SRCREV_machine = "${SRCREV}"
-SRCREV_meta ?= "8168a65304279677481a02a013a3253ff1781969"
+SRCREV_meta ?= "b543d50d558c92a177e8c018d284711690a49d5a"
 
 # Special configuration for remoteproc/rpmsg IPC modules
 module_conf_rpmsg_client_sample = "blacklist rpmsg_client_sample"
