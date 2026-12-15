@@ -28,6 +28,7 @@ KERNEL_FEATURES = " \
 "
 
 KBUILD_DEFCONFIG ?= "defconfig"
+KBUILD_DEFCONFIG:mx8m-generic-bsp ?= "phytec_imx8_defconfig"
 KBUILD_DEFCONFIG:ti-soc ?= "phytec_ti_defconfig"
 KCONFIG_MODE = "alldefconfig"
 
