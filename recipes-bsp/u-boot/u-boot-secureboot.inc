@@ -41,14 +41,14 @@ kconfig_set() {
 
 set_dofitboot_1 () {
     bbnote "Setting \"dofitboot\" to \"1\""
-    sed_safely "s/\(setenv dofitboot \)[01]/\11/" configs/phycore-imx8m*
+    sed_safely "s/\(setenv dofitboot \)[01]/\11/" 'configs/phycore-imx8m*'
     sed_safely "s/\(setenv dofitboot \)[01]/\11/" configs/imx8mm-phygate-tauri_defconfig
     sed_safely "s/\(dofitboot=\)[01]/\11/" include/env/phytec/fit.env
     sed_safely "s/\(dofitboot=\)[01]/\11/" include/env/phytec/fitboot.env
 }
 
 set_image_to_fitimage () {
-    sed_safely "s/image=Image/image=fitImage/g" board/phytec/phycore_*/*.env
+    sed_safely "s/image=Image/image=fitImage/g" 'board/phytec/phycore_*/*.env'
 }
 
 set_fitimage_key() {
