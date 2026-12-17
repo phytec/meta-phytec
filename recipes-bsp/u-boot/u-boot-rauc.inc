@@ -11,12 +11,12 @@ set_doraucboot_1 () {
     sed_safely "s/\(doraucboot=\)[01]/\11/" include/env/phytec/rauc.env
 }
 
-python do_patch:append:update () {
-    bb.build.exec_func('set_doraucboot_1', d)
+do_configure:prepend:update () {
+    set_doraucboot_1
 }
 
-python do_patch:append:mx8m-nxp-bsp:update () {
-    bb.build.exec_func('set_dofitboot_1', d)
-    bb.build.exec_func('set_dolegacyboot_1', d)
-    bb.build.exec_func('set_image_to_fitimage', d)
+do_configure:prepend:mx8m-nxp-bsp:update () {
+    set_dofitboot_1
+    set_dolegacyboot_1
+    set_image_to_fitimage
 }

@@ -66,12 +66,13 @@ set_dolegacyboot_1 () {
     sed_safely "s/\(dolegacyboot=\)[01]/\11/" board/phytec/phycore_imx8mm/phycore_imx8mm.env
 }
 
-python do_patch:append:secureboot () {
-    bb.build.exec_func("set_dofitboot_1", d)
-    bb.build.exec_func("set_image_to_fitimage", d)
+do_configure:prepend:secureboot () {
+    set_dofitboot_1
+    set_image_to_fitimage
 
-    if d.getVar("UBOOT_SIGN_ENABLE") == "1" and d.getVar('FITIMAGE_SIGN_ENGINE') != 'nxphab':
-        bb.build.exec_func("set_fitimage_key", d)
+    if [ "${UBOOT_SIGN_ENABLE}" = "1" ] && [ "${FITIMAGE_SIGN_ENGINE}" != "nxphab" ]; then
+        set_fitimage_key
+    fi
 }
 
 python do_unpack:append:secureenforced () {
@@ -81,8 +82,8 @@ python do_unpack:append:secureenforced () {
 DEPENDS:append:secureenforced = " phytec-dev-ca-native"
 do_patch[depends] += "${@bb.utils.contains("MACHINEOVERRIDES", "secureenforced", "phytec-dev-ca-native:do_install", "", d)}"
 
-python do_patch:append:mx8m-nxp-bsp:secureboot () {
-    bb.build.exec_func("set_dolegacyboot_1", d)
+do_configure:prepend:mx8m-nxp-bsp:secureboot () {
+    set_dolegacyboot_1
 }
 
 do_uboot_assemble_fitimage:prepend:secureboot () {

@@ -39,23 +39,14 @@ patch_enable_password() {
     kconfig_set SYS_DEVICE_NULLDEV n
 }
 
-set_autoboot_password_root() {
+do_configure:prepend:shieldlow () {
     patch_enable_password "${PROTECTION_SHIELD_ROOT_PASSWORD}"
 }
 
+do_configure:prepend:shieldmedium () {
+    patch_enable_password "${PROTECTION_SHIELD_ROOT_PASSWORD}"
+}
 
-set_autoboot_password_random() {
+do_configure:prepend:shieldhigh() {
     patch_enable_password "$(head -c 64 /dev/urandom | tr -d '\0')"
-}
-
-do_patch:append:shieldlow () {
-    bb.build.exec_func("set_autoboot_password_root", d)
-}
-
-do_patch:append:shieldmedium () {
-    bb.build.exec_func("set_autoboot_password_root", d)
-}
-
-do_patch:append:shieldhigh() {
-    bb.build.exec_func("set_autoboot_password_random", d)
 }

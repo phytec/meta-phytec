@@ -15,15 +15,11 @@ kconfig_set() {
     done
 }
 
-patch_uboot_hardening_config () {
+do_configure:prepend:hardening () {
     kconfig_set ANDROID_BOOT_IMAGE n
     kconfig_set SPL_USB_GADGET n
     kconfig_set SPL_USB_HOST n
     kconfig_set SPL_DM_USB n
 
     kconfig_set SPL_SHA1 n
-}
-
-do_patch:append:hardening () {
-    bb.build.exec_func("patch_uboot_hardening_config", d)
 }
