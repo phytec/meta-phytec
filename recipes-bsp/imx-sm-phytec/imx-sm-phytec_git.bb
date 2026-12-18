@@ -8,9 +8,9 @@ SRC_URI = "${IMX_SM_SRC};branch=${BRANCH}"
 IMX_SM_SRC = "git://github.com/phytec/imx-sm-phytec.git;protocol=https"
 
 BRANCH = "master-phy"
-BRANCH:use-nxp-bsp = "6.18.37-2.1.0-phy"
+BRANCH:use-nxp-bsp = "6.18.54-2.2.0-phy"
 SRCREV = "${AUTOREV}"
-SRCREV:use-nxp-bsp = "333a80115f4008a30f360757deab8ffbab7481c9"
+SRCREV:use-nxp-bsp = "a5a5055f4cacb414ed7e253255d3311fba32397c"
 
 
 # Set generic compiler for system manager core
